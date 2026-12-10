@@ -4,6 +4,12 @@ Semua perubahan tercatat di sini dengan waktu (WIB), jenis (DITAMBAH / DIUBAH / 
 
 ## 2026-12-10
 
+### ±14.20 WIB — PHASE 8: persiapan deploy (branch feature/phase-8-deployment) — BUKAN rilis
+- DITAMBAH: `Dockerfile` (multi-stage, output standalone) + `.dockerignore`; CI GitHub Actions (`.github/workflows/ci.yml`: install, typecheck, lint, test, build).
+- DITAMBAH: `docs/deployment/DEPLOYMENT.md` (variabel env, persiapan database & auth, Cloudflare Pages/Docker, domain & SSL, checklist rilis), `BACKUP.md` (jadwal & drill restore), `MIGRATION.md` (jalur keluar Supabase → PostgreSQL mandiri/NestJS).
+- DIUBAH: `README.md` ditulis ulang untuk platform Next.js; `data/health.json` diperbarui ke status Phase 1–8 selesai, menunggu persetujuan rilis.
+- STATUS: produksi TIDAK diubah — tidak ada deploy dan `main` tidak disentuh. Langkah rilis berikutnya milik pemilik: uji RLS di staging → isi env → merge develop → main.
+
 ### ±14.15 WIB — PHASE 7: testing (branch feature/phase-7-testing)
 - DITAMBAH: Vitest + 45 uji unit (9 berkas) untuk logika murni: cn, formatRupiah + kunci harga final, SM-2 flashcard, XP/streak, skema Zod auth, adapter pembayaran manual + verifikasi HMAC webhook, penilaian kuis, ekstraksi ID YouTube, gerbang premium.
 - TERVERIFIKASI: `npm run typecheck` lulus, `npm run lint` lulus, `npm run test` 45/45 lulus, `npm run build` sukses (semua rute; First Load JS ±103–134 kB). Satu error tipe awal di berkas uji pembayaran diperbaiki.
