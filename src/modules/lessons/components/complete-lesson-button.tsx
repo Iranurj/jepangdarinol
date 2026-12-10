@@ -7,9 +7,12 @@ import { primaryButtonClass } from "@/components/ui/classes";
 export function CompleteLessonButton({
   lessonId,
   completed,
+  className,
 }: {
   lessonId: string;
   completed: boolean;
+  /** Gaya tombol alternatif (mis. merah brand di halaman pelajaran baru). */
+  className?: string;
 }) {
   const [message, setMessage] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
@@ -28,7 +31,7 @@ export function CompleteLessonButton({
       <button
         type="button"
         disabled={pending}
-        className={primaryButtonClass}
+        className={className ?? primaryButtonClass}
         onClick={() =>
           startTransition(async () => {
             const result = await completeLessonAction(lessonId);

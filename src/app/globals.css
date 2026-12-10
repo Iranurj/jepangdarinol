@@ -19,3 +19,22 @@ body {
   outline: 3px solid theme(colors.accent.500);
   outline-offset: 2px;
 }
+
+/* Cetak sertifikat: hanya lembar sertifikat yang tercetak. */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .certificate-sheet,
+  .certificate-sheet * {
+    visibility: visible;
+  }
+  .certificate-sheet {
+    position: absolute;
+    inset: 0;
+    box-shadow: none !important;
+  }
+  .print-hidden {
+    display: none !important;
+  }
+}

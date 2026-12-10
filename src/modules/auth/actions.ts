@@ -1,7 +1,9 @@
 "use server";
 
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { SESSION_ONLY_COOKIE } from "@/lib/auth/session-cookies";
 import {
   isSupabaseConfigured,
   SUPABASE_NOT_CONFIGURED_MESSAGE,
@@ -70,6 +72,19 @@ export async function loginAction(
   if (error) return { error: "Email atau kata sandi salah." };
   if (!data.user) return { error: "Login gagal. Coba lagi." };
 
+  // Ingat saya: tanpa centang → tanam penanda sesi-saja (cookie sesi);
+  // middleware mencabut masa berlaku cookie auth selama penanda ada.
+  const cookieStore = await cookies();
+  if (parsed.data.rememberMe) {
+    cookieStore.set(SESSION_ONLY_COOKIE, "", { path: "/", maxAge: 0 });
+  } else {
+    cookieStore.set(SESSION_ONLY_COOKIE, "1", {
+      path: "/",
+      httpOnly: true,
+      sameSite: "lax",
+    });
+  }
+
   const profile = await getProfileById(supabase, data.user.id);
   redirect(roleHome(profile?.role_id ?? "STUDENT"));
 }
@@ -79,6 +94,8 @@ export async function logoutAction(): Promise<void> {
     const supabase = await createClient();
     await supabase.auth.signOut();
   }
+  const cookieStore = await cookies();
+  cookieStore.set(SESSION_ONLY_COOKIE, "", { path: "/", maxAge: 0 });
   redirect("/");
 }
 

@@ -26,6 +26,13 @@ const config: Config = {
         warm: {
           300: "#FFD93D", 400: "#F5C81E", 500: "#E0B400",
         },
+        // Merah aksen landing (mockup pemilik 10 Des 2026) — khusus
+        // halaman utama + header/footer publik.
+        brand: {
+          50: "#FDECEC", 100: "#FBD5D5", 200: "#F6A6A6", 300: "#F07A7A",
+          400: "#E94F4F", 500: "#E63946", 600: "#D62839", 700: "#B91F30",
+          800: "#9A1B29", 900: "#7C1622",
+        },
         slate: "#9AA3B2",
         success: "#2FBF71",
         danger: "#E5484D",

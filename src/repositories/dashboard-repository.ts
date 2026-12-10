@@ -44,6 +44,81 @@ export async function getProgressByLevel(
   });
 }
 
+export interface UpcomingLesson {
+  lessonId: string;
+  lessonTitle: string;
+  moduleId: string;
+  moduleTitle: string;
+  moduleCode: string;
+  levelId: string;
+  levelCode: string;
+  levelTitle: string;
+  positionInLevel: number;
+  totalInLevel: number;
+}
+
+/**
+ * Pelajaran berjalan (pertama yang belum selesai) + pelajaran berikutnya,
+ * mengikuti urutan terbit level → modul → pelajaran. Null bila semua tuntas
+ * atau belum ada kurikulum terbit.
+ */
+export async function getUpcomingLessons(
+  supabase: SupabaseClient,
+  userId: string
+): Promise<{ current: UpcomingLesson | null; next: UpcomingLesson | null }> {
+  const { data: levels, error } = await supabase
+    .from("course_levels")
+    .select(
+      "id, code, title, sort_order, modules(id, code, title, sort_order, is_published, lessons(id, title, sort_order, is_published))"
+    )
+    .eq("is_published", true)
+    .order("sort_order");
+  if (error) throw new Error(`Gagal membaca kurikulum: ${error.message}`);
+
+  const completed = new Set(await listCompletedLessonIds(supabase, userId));
+
+  type LessonRow = { id: string; title: string; sort_order: number; is_published: boolean };
+  type ModuleRow = {
+    id: string; code: string; title: string; sort_order: number;
+    is_published: boolean; lessons?: LessonRow[];
+  };
+  type LevelRow = {
+    id: string; code: string; title: string; sort_order: number; modules?: ModuleRow[];
+  };
+
+  const flat: UpcomingLesson[] = [];
+  for (const level of ((levels as LevelRow[]) ?? [])) {
+    const levelLessons: Omit<UpcomingLesson, "positionInLevel" | "totalInLevel">[] = [];
+    const modules = [...(level.modules ?? [])]
+      .filter((m) => m.is_published)
+      .sort((a, b) => a.sort_order - b.sort_order);
+    for (const mod of modules) {
+      const lessons = [...(mod.lessons ?? [])]
+        .filter((l) => l.is_published)
+        .sort((a, b) => a.sort_order - b.sort_order);
+      for (const lesson of lessons) {
+        levelLessons.push({
+          lessonId: lesson.id,
+          lessonTitle: lesson.title,
+          moduleId: mod.id,
+          moduleTitle: mod.title,
+          moduleCode: mod.code,
+          levelId: level.id,
+          levelCode: level.code,
+          levelTitle: level.title,
+        });
+      }
+    }
+    levelLessons.forEach((l, i) =>
+      flat.push({ ...l, positionInLevel: i + 1, totalInLevel: levelLessons.length })
+    );
+  }
+
+  const idx = flat.findIndex((l) => !completed.has(l.lessonId));
+  if (idx === -1) return { current: null, next: null };
+  return { current: flat[idx] ?? null, next: flat[idx + 1] ?? null };
+}
+
 export interface AchievementRow {
   id: string;
   code: string;

@@ -1,6 +1,11 @@
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { roleHome, type UserRole } from "@/types";
+import {
+  SESSION_ONLY_COOKIE,
+  shouldStripLifetime,
+  stripCookieLifetime,
+} from "@/lib/auth/session-cookies";
 
 type CookieToSet = { name: string; value: string; options: CookieOptions };
 
@@ -35,10 +40,20 @@ export async function middleware(request: NextRequest) {
         return request.cookies.getAll();
       },
       setAll(cookiesToSet: CookieToSet[]) {
+        // "Ingat saya" nonaktif → cookie auth menjadi cookie sesi
+        // (masa berlakunya dicabut; menutup browser mengakhiri sesi).
+        const sessionOnly =
+          request.cookies.get(SESSION_ONLY_COOKIE)?.value === "1";
         cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
         response = NextResponse.next({ request });
         cookiesToSet.forEach(({ name, value, options }) =>
-          response.cookies.set(name, value, options)
+          response.cookies.set(
+            name,
+            value,
+            shouldStripLifetime(name, value, sessionOnly)
+              ? stripCookieLifetime(options)
+              : options
+          )
         );
       },
     },

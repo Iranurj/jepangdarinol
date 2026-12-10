@@ -30,6 +30,8 @@ export const registerSchema = z
 export const loginSchema = z.object({
   email: emailSchema,
   password: z.string().min(1, "Kata sandi wajib diisi"),
+  /** Ingat saya: true = sesi persisten; false = sesi hanya selama browser terbuka. */
+  rememberMe: z.boolean().optional(),
 });
 
 export const forgotPasswordSchema = z.object({

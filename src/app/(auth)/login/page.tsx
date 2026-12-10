@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { LoginForm } from "@/modules/auth/components/auth-forms";
+import { SocialLoginBlock } from "@/modules/auth/components/social-buttons";
+import { AuthShell } from "@/components/layout/auth-shell";
 
 export const metadata: Metadata = { title: "Masuk — Jepang dari Nol" };
 
@@ -11,9 +13,11 @@ export default async function LoginPage({
 }) {
   const params = await searchParams;
   return (
-    <>
-      <h1 className="text-2xl font-extrabold text-navy-900">Masuk</h1>
-      <p className="mb-6 mt-1 text-navy-700">Lanjutkan belajarmu dari terakhir kali.</p>
+    <AuthShell variant="login">
+      <h1 className="text-3xl font-extrabold text-navy-900">Masuk ke Akun Anda</h1>
+      <p className="mb-6 mt-1.5 text-navy-600">
+        Masuk untuk melanjutkan perjalanan belajarmu.
+      </p>
       {params.terdaftar && (
         <p role="status" className="mb-4 rounded-xl bg-green-50 px-4 py-3 text-sm text-success">
           Pendaftaran diterima. Bila email konfirmasi dikirim, klik tautannya
@@ -26,14 +30,13 @@ export default async function LoginPage({
         </p>
       )}
       <LoginForm />
-      <div className="mt-6 flex flex-wrap justify-between gap-2 text-sm">
-        <Link href="/forgot-password" className="font-semibold text-accent-600 hover:underline">
-          Lupa kata sandi?
+      <SocialLoginBlock />
+      <p className="mt-6 text-center text-navy-700">
+        Belum punya akun?{" "}
+        <Link href="/register" className="font-bold text-brand-600 hover:underline">
+          Daftar sekarang
         </Link>
-        <Link href="/register" className="font-semibold text-accent-600 hover:underline">
-          Belum punya akun? Daftar
-        </Link>
-      </div>
-    </>
+      </p>
+    </AuthShell>
   );
 }

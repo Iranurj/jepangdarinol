@@ -10,6 +10,7 @@ import {
   XP_PER_LESSON,
   type StreakState,
 } from "@/modules/progress/xp";
+import { maybeIssueCertificateForLesson } from "@/services/certificate-service";
 
 const EMPTY_STREAK: StreakState = {
   current_streak: 0,
@@ -41,12 +42,15 @@ export async function awardXp(
   return next;
 }
 
-/** Tandai pelajaran selesai + beri XP pelajaran. */
+/** Tandai pelajaran selesai + beri XP pelajaran + periksa sertifikat level. */
 export async function completeLesson(
   supabase: SupabaseClient,
   userId: string,
   lessonId: string
 ): Promise<StreakState> {
   await markLessonCompleted(supabase, userId, lessonId);
-  return awardXp(supabase, userId, XP_PER_LESSON);
+  const state = await awardXp(supabase, userId, XP_PER_LESSON);
+  // Penerbitan sertifikat tidak boleh menggagalkan penyelesaian pelajaran.
+  await maybeIssueCertificateForLesson(supabase, userId, lessonId);
+  return state;
 }
