@@ -4,6 +4,11 @@ Semua perubahan tercatat di sini dengan waktu (WIB), jenis (DITAMBAH / DIUBAH / 
 
 ## 2026-12-10
 
+### ±14.15 WIB — PHASE 7: testing (branch feature/phase-7-testing)
+- DITAMBAH: Vitest + 45 uji unit (9 berkas) untuk logika murni: cn, formatRupiah + kunci harga final, SM-2 flashcard, XP/streak, skema Zod auth, adapter pembayaran manual + verifikasi HMAC webhook, penilaian kuis, ekstraksi ID YouTube, gerbang premium.
+- TERVERIFIKASI: `npm run typecheck` lulus, `npm run lint` lulus, `npm run test` 45/45 lulus, `npm run build` sukses (semua rute; First Load JS ±103–134 kB). Satu error tipe awal di berkas uji pembayaran diperbaiki.
+- DITAMBAH: `docs/deployment/TESTING.md` — catatan hasil jujur termasuk yang BELUM teruji: uji RLS lokal belum dieksekusi (tidak ada PostgreSQL di lingkungan ini) dan uji runtime Supabase live belum dilakukan (kunci tidak tersedia).
+
 ### ±14.06 WIB — PHASE 6: monetization (branch feature/phase-6-monetization)
 - DITAMBAH: halaman `/pricing` membaca `subscription_plans` dari database (fallback daftar harga resmi dari konfigurasi bila backend belum terhubung; tombol beli hanya aktif bila data dari database).
 - DITAMBAH: adapter pembayaran `src/modules/payments/provider.ts` — interface `PaymentProvider` + `ManualPaymentProvider` (membuat pembayaran berstatus pending + kode referensi + instruksi transfer). Aturan keras: status paid hanya dari konfirmasi admin terverifikasi atau webhook bertanda tangan valid.
