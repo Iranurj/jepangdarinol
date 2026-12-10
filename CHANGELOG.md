@@ -4,6 +4,14 @@ Semua perubahan tercatat di sini dengan waktu (WIB), jenis (DITAMBAH / DIUBAH / 
 
 ## 2026-12-10
 
+### ±13.55 WIB — PHASE 2: database (branch feature/phase-2-database)
+- DITAMBAH: `docs/database/ERD.md` — ERD (mermaid) + dokumentasi relasi 31 tabel + aturan RLS + catatan pengerasan mode ujian.
+- DITAMBAH: `supabase/migrations/20261210000001_schema.sql` — 31 tabel (identitas/peran, kurikulum, konten keterampilan, penilaian, belajar/gamifikasi, monetisasi, sistem) lengkap dengan FK, index, constraint, trigger updated_at.
+- DITAMBAH: `supabase/migrations/20261210000002_rls.sql` — RLS semua tabel: konten terbit publik, data belajar hanya pemilik, payments/subscriptions tulis-hanya-server, audit_logs hanya-tambah dibaca admin, fungsi current_role()/is_admin()/is_staff() anti-rekursi.
+- DITAMBAH: `scripts/generate_seed.py` + `supabase/seed.sql` — seed deterministik idempotent: 3 peran, 4 paket harga final, 1 kursus, 7 level (N3–N1 belum terbit), 57 modul kurikulum, 5 pencapaian.
+- DITAMBAH: `tests/rls/` — rintisan skema auth lokal + 6 uji akses RLS (anon, isolasi antar-siswa, larangan tulis pembayaran, larangan naik role sendiri, audit log admin-only).
+- STATUS: validasi lokal PostgreSQL sedang disiapkan; penerapan ke proyek Supabase pemilik dilakukan setelah uji lokal lulus. (Entri Phase 1 ada di branch feature/phase-1-foundation dan menyatu saat merge.)
+
 ### ±13.28 WIB — Push pertama berhasil + sistem kontrol (permintaan pemilik)
 - TERKIRIM: dua commit fondasi masuk ke GitHub (branch `main`) — repo hidup, siap disambungkan ke Cloudflare Pages (auto deploy).
 - DITAMBAH: `docs/KONTROL.md` — desain sistem kontrol: panel konten (perubahan via database = zero downtime), deploy atomik + rollback, tracking & audit log, modul keuangan (pendapatan, biaya layanan, gross profit), manajemen akun pelanggan, pemetaan standar ISO 27001/9001/20000/25010.
