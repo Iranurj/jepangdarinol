@@ -176,6 +176,66 @@ export async function listQuizzesByModule(
   return (data as Quiz[]) ?? [];
 }
 
+/** Daftar lengkap untuk panel staff (termasuk draft; RLS membatasi ke staff). */
+export async function listAllCourses(
+  supabase: SupabaseClient
+): Promise<Course[]> {
+  const { data, error } = await supabase
+    .from("courses")
+    .select("id, slug, title, description, is_published, sort_order")
+    .order("sort_order");
+  if (error) throw new Error(`Gagal membaca kursus: ${error.message}`);
+  return (data as Course[]) ?? [];
+}
+
+export async function listAllLevels(
+  supabase: SupabaseClient
+): Promise<CourseLevel[]> {
+  const { data, error } = await supabase
+    .from("course_levels")
+    .select("id, course_id, code, title, description, is_premium, is_published, sort_order")
+    .order("sort_order");
+  if (error) throw new Error(`Gagal membaca level: ${error.message}`);
+  return (data as CourseLevel[]) ?? [];
+}
+
+export async function listAllModules(
+  supabase: SupabaseClient
+): Promise<Module[]> {
+  const { data, error } = await supabase
+    .from("modules")
+    .select("id, level_id, code, title, summary, is_free, is_published, sort_order")
+    .order("sort_order");
+  if (error) throw new Error(`Gagal membaca modul: ${error.message}`);
+  return (data as Module[]) ?? [];
+}
+
+export async function listAllLessons(
+  supabase: SupabaseClient
+): Promise<Lesson[]> {
+  const { data, error } = await supabase
+    .from("lessons")
+    .select(
+      "id, module_id, title, lesson_type, video_provider, video_ref, content, is_preview, is_published, sort_order"
+    )
+    .order("sort_order");
+  if (error) throw new Error(`Gagal membaca pelajaran: ${error.message}`);
+  return (data as Lesson[]) ?? [];
+}
+
+export async function listAllQuizzes(
+  supabase: SupabaseClient
+): Promise<Quiz[]> {
+  const { data, error } = await supabase
+    .from("quizzes")
+    .select(
+      "id, module_id, lesson_id, title, quiz_type, time_limit_seconds, pass_score, max_score, is_published"
+    )
+    .order("created_at", { ascending: false });
+  if (error) throw new Error(`Gagal membaca kuis: ${error.message}`);
+  return (data as Quiz[]) ?? [];
+}
+
 export interface QuizWithQuestions extends Quiz {
   questions: Question[];
 }

@@ -4,6 +4,13 @@ Semua perubahan tercatat di sini dengan waktu (WIB), jenis (DITAMBAH / DIUBAH / 
 
 ## 2026-12-10
 
+### ±14.06 WIB — PHASE 5: dashboard & CMS (branch feature/phase-5-dashboards)
+- DITAMBAH: dashboard siswa penuh — kartu XP/level/streak, progres per fase (progress bar aksesibel), pencapaian, kursus diikuti, paket aktif; halaman Langganan Saya (paket aktif, daftar paket, riwayat transaksi).
+- DITAMBAH: dashboard pengajar — ringkasan hitungan, kelola konten (buat kursus/modul/pelajaran sebagai draft + tombol terbit/draft), pembuat kuis dasar (buat kuis + tambah soal 4 pilihan dengan pembahasan per pilihan), tabel progres siswa.
+- DITAMBAH: panel admin — overview (pengguna, pembayaran menunggu, langganan aktif, pendapatan tercatat status paid, modul terbit), kelola pengguna + ubah peran, pembayaran + konfirmasi/tolak manual, konten terbit/draft (kursus/level/modul), pengumuman.
+- DITAMBAH: `src/lib/supabase/admin.ts` (klien service role khusus server) karena RLS Phase 2 melarang klien biasa menulis payments/subscriptions — konfirmasi pembayaran admin diverifikasi perannya dulu lewat sesi, lalu menulis lewat klien admin; semua aksi penting dicatat `audit_logs` via `src/services/audit-service.ts`.
+- DITAMBAH: skema validasi CMS `src/lib/validation/content.ts`, repository langganan & dashboard.
+
 ### ±14.06 WIB — PHASE 4: learning core (branch feature/phase-4-learning)
 - DITAMBAH: katalog kursus publik + detail kursus (level → 57 modul, lencana gratis/premium, tombol enrollment) membaca Supabase lewat `src/repositories/course-repository.ts`; empty state jujur bila env kosong.
 - DITAMBAH: halaman modul siswa (pelajaran + status selesai, tabel kosakata aksara/kana/romaji/arti, kartu tata bahasa dengan contoh lengkap, daftar kuis) dan lesson player (video lewat interface `VideoProvider` di `src/modules/lessons/video-provider.ts` — YouTube embed, teks, materi pendukung, tombol tandai selesai).
