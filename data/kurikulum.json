@@ -1,0 +1,417 @@
+{
+ "program": "Jepang dari Nol — @jepangdarinol",
+ "target_kosakata": {
+  "fase0": "200-250",
+  "n5_kumulatif": 900,
+  "n4_kumulatif": 2400,
+  "n3_patokan": 3700,
+  "n2_patokan": 6000,
+  "n1_patokan": 10000
+ },
+ "harga_final_idr": {
+  "n5": 149000,
+  "n4": 179000,
+  "bundel": 249000
+ },
+ "modul": [
+  {
+   "id": "0.1",
+   "fase": "Fase 0",
+   "judul": "Hiragana tuntas: 46 huruf + dakuten, cara tulis, latihan baca",
+   "gratis": true,
+   "catatan": ""
+  },
+  {
+   "id": "0.2",
+   "fase": "Fase 0",
+   "judul": "Katakana tuntas: 46 huruf + kata serapan sehari-hari",
+   "gratis": true,
+   "catatan": ""
+  },
+  {
+   "id": "0.3",
+   "fase": "Fase 0",
+   "judul": "Salam & frasa bertahan hidup",
+   "gratis": true,
+   "catatan": ""
+  },
+  {
+   "id": "0.4",
+   "fase": "Fase 0",
+   "judul": "Angka, waktu & perkenalan diri (jikoshoukai)",
+   "gratis": true,
+   "catatan": ""
+  },
+  {
+   "id": "K01",
+   "fase": "Fase Karir",
+   "judul": "Peta 4 jalur resmi kerja ke Jepang: SSW, Magang/TITP, Gijinkoku, Kuliah",
+   "gratis": true,
+   "catatan": ""
+  },
+  {
+   "id": "K02",
+   "fase": "Fase Karir",
+   "judul": "Jalur SSW untuk lulusan SMA: 16 bidang, syarat JFT-Basic A2/JLPT N4, langkah berangkat",
+   "gratis": true,
+   "catatan": ""
+  },
+  {
+   "id": "K03",
+   "fase": "Fase Karir",
+   "judul": "Jalur sarjana — visa Gijinkoku: pekerjaan, syarat S1 + bahasa ±N2, keluarga boleh ikut",
+   "gratis": true,
+   "catatan": ""
+  },
+  {
+   "id": "K04",
+   "fase": "Fase Karir",
+   "judul": "Timeline & biaya nyata tiap jalur + verifikasi anti-penipuan lowongan",
+   "gratis": false,
+   "catatan": ""
+  },
+  {
+   "id": "K05",
+   "fase": "Fase Karir",
+   "judul": "Simulasi gaji bersih per bidang: pajak, asuransi, biaya hidup, sisa tabungan",
+   "gratis": false,
+   "catatan": ""
+  },
+  {
+   "id": "M01",
+   "fase": "Fase N5",
+   "judul": "Partikel は・が・を + kalimat dasar",
+   "gratis": true,
+   "catatan": ""
+  },
+  {
+   "id": "M02",
+   "fase": "Fase N5",
+   "judul": "これ・それ・あれ + ここ・そこ・あそこ",
+   "gratis": true,
+   "catatan": ""
+  },
+  {
+   "id": "M03",
+   "fase": "Fase N5",
+   "judul": "Kata kerja bentuk ます + partikel に・へ・で",
+   "gratis": false,
+   "catatan": ""
+  },
+  {
+   "id": "M04",
+   "fase": "Fase N5",
+   "judul": "Waktu, jadwal & frekuensi",
+   "gratis": false,
+   "catatan": ""
+  },
+  {
+   "id": "M05",
+   "fase": "Fase N5",
+   "judul": "Bentuk て: permintaan & menyambung aksi",
+   "gratis": false,
+   "catatan": ""
+  },
+  {
+   "id": "M06",
+   "fase": "Fase N5",
+   "judul": "Izin & larangan: 〜てもいいですか・〜てはいけません",
+   "gratis": false,
+   "catatan": ""
+  },
+  {
+   "id": "M07",
+   "fase": "Fase N5",
+   "judul": "Bentuk た: bercerita pengalaman kemarin",
+   "gratis": false,
+   "catatan": ""
+  },
+  {
+   "id": "M08",
+   "fase": "Fase N5",
+   "judul": "Bentuk ない: negatif santai & ajakan",
+   "gratis": false,
+   "catatan": ""
+  },
+  {
+   "id": "M09",
+   "fase": "Fase N5",
+   "judul": "Kata sifat い & な + negatif/lampau",
+   "gratis": false,
+   "catatan": ""
+  },
+  {
+   "id": "M10",
+   "fase": "Fase N5",
+   "judul": "あります・います + posisi benda",
+   "gratis": false,
+   "catatan": ""
+  },
+  {
+   "id": "M11",
+   "fase": "Fase N5",
+   "judul": "Transportasi, arah & kata bantu bilangan",
+   "gratis": false,
+   "catatan": ""
+  },
+  {
+   "id": "M12",
+   "fase": "Fase N5",
+   "judul": "Restoran & perbandingan + SIMULASI TENGAH",
+   "gratis": true,
+   "catatan": ""
+  },
+  {
+   "id": "M13",
+   "fase": "Fase N5",
+   "judul": "Keluarga & orang + penyebutan sopan/rendah hati",
+   "gratis": false,
+   "catatan": ""
+  },
+  {
+   "id": "M14",
+   "fase": "Fase N5",
+   "judul": "Keinginan: 〜たい・ほしい・〜ませんか",
+   "gratis": false,
+   "catatan": ""
+  },
+  {
+   "id": "M15",
+   "fase": "Fase N5",
+   "judul": "Kesehatan & ke dokter",
+   "gratis": false,
+   "catatan": ""
+  },
+  {
+   "id": "M16",
+   "fase": "Fase N5",
+   "judul": "Pengalaman: 〜たことがある + frekuensi",
+   "gratis": false,
+   "catatan": ""
+  },
+  {
+   "id": "M17",
+   "fase": "Fase N5",
+   "judul": "Kemampuan: 〜ことができます・potensial dasar",
+   "gratis": false,
+   "catatan": ""
+  },
+  {
+   "id": "M18",
+   "fase": "Fase N5",
+   "judul": "Rencana & niat: 〜つもり・〜予定",
+   "gratis": false,
+   "catatan": ""
+  },
+  {
+   "id": "M19",
+   "fase": "Fase N5",
+   "judul": "Pekerjaan & tempat kerja",
+   "gratis": false,
+   "catatan": ""
+  },
+  {
+   "id": "M20",
+   "fase": "Fase N5",
+   "judul": "Cuaca & musim + menyambung kalimat",
+   "gratis": false,
+   "catatan": ""
+  },
+  {
+   "id": "M21",
+   "fase": "Fase N5",
+   "judul": "Memberi & menerima: あげる・もらう・くれる",
+   "gratis": false,
+   "catatan": ""
+  },
+  {
+   "id": "M22",
+   "fase": "Fase N5",
+   "judul": "Alasan から・ので + saran 〜ほうがいい",
+   "gratis": false,
+   "catatan": ""
+  },
+  {
+   "id": "M23",
+   "fase": "Fase N5",
+   "judul": "Review grammar N5 total + bank soal 300",
+   "gratis": false,
+   "catatan": ""
+  },
+  {
+   "id": "M24",
+   "fase": "Fase N5",
+   "judul": "SIMULASI PENUH JLPT N5 + kunci & pembahasan",
+   "gratis": false,
+   "catatan": ""
+  },
+  {
+   "id": "M25",
+   "fase": "Fase N4",
+   "judul": "Bentuk kamus & kasual total",
+   "gratis": true,
+   "catatan": ""
+  },
+  {
+   "id": "M26",
+   "fase": "Fase N4",
+   "judul": "Kondisional 〜たら",
+   "gratis": false,
+   "catatan": ""
+  },
+  {
+   "id": "M27",
+   "fase": "Fase N4",
+   "judul": "Kondisional 〜ば・〜と・〜なら",
+   "gratis": false,
+   "catatan": ""
+  },
+  {
+   "id": "M28",
+   "fase": "Fase N4",
+   "judul": "Volisional 〜よう + ajakan kasual",
+   "gratis": false,
+   "catatan": ""
+  },
+  {
+   "id": "M29",
+   "fase": "Fase N4",
+   "judul": "〜ようになる・〜ことになる",
+   "gratis": false,
+   "catatan": ""
+  },
+  {
+   "id": "M30",
+   "fase": "Fase N4",
+   "judul": "Pasif 〜られる",
+   "gratis": false,
+   "catatan": ""
+  },
+  {
+   "id": "M31",
+   "fase": "Fase N4",
+   "judul": "Kausatif 〜させる",
+   "gratis": false,
+   "catatan": ""
+  },
+  {
+   "id": "M32",
+   "fase": "Fase N4",
+   "judul": "Kausatif-pasif + perintah 〜なさい・〜ろ",
+   "gratis": false,
+   "catatan": ""
+  },
+  {
+   "id": "M33",
+   "fase": "Fase N4",
+   "judul": "Keigo dasar: sonkeigo & kenjougo",
+   "gratis": false,
+   "catatan": ""
+  },
+  {
+   "id": "M34",
+   "fase": "Fase N4",
+   "judul": "〜ておく・〜てしまう・〜てみる",
+   "gratis": false,
+   "catatan": ""
+  },
+  {
+   "id": "M35",
+   "fase": "Fase N4",
+   "judul": "〜たばかり・〜ところ・〜はず",
+   "gratis": false,
+   "catatan": ""
+  },
+  {
+   "id": "M36",
+   "fase": "Fase N4",
+   "judul": "Dugaan: 〜そうだ・〜ようだ・〜らしい・〜かもしれない",
+   "gratis": false,
+   "catatan": ""
+  },
+  {
+   "id": "M37",
+   "fase": "Fase N4",
+   "judul": "〜のに・〜ても・〜ながら",
+   "gratis": false,
+   "catatan": ""
+  },
+  {
+   "id": "M38",
+   "fase": "Fase N4",
+   "judul": "Memberi/menerima tingkat lanjut + keigo-nya",
+   "gratis": false,
+   "catatan": ""
+  },
+  {
+   "id": "M39",
+   "fase": "Fase N4",
+   "judul": "Bentuk transitif & intransitif berpasangan",
+   "gratis": false,
+   "catatan": ""
+  },
+  {
+   "id": "M40",
+   "fase": "Fase N4",
+   "judul": "Kalimat kompleks: relatif total & nominalisasi",
+   "gratis": false,
+   "catatan": ""
+  },
+  {
+   "id": "M41",
+   "fase": "Fase N4",
+   "judul": "Ekspresi waktu lanjut: 〜前に・〜てから・〜間・〜までに",
+   "gratis": false,
+   "catatan": ""
+  },
+  {
+   "id": "M42",
+   "fase": "Fase N4",
+   "judul": "Percakapan kerja & wawancara",
+   "gratis": false,
+   "catatan": ""
+  },
+  {
+   "id": "M43",
+   "fase": "Fase N4",
+   "judul": "Review grammar N4 total + bank soal 300",
+   "gratis": false,
+   "catatan": ""
+  },
+  {
+   "id": "M44",
+   "fase": "Fase N4",
+   "judul": "SIMULASI PENUH JLPT N4 + kunci & pembahasan",
+   "gratis": false,
+   "catatan": ""
+  },
+  {
+   "id": "M45",
+   "fase": "Fase N4",
+   "judul": "Modul cadangan penguat dokkai/choukai N4",
+   "gratis": false,
+   "catatan": "cadangan — di luar hitungan paket"
+  },
+  {
+   "id": "M46",
+   "fase": "Fase N4",
+   "judul": "Modul cadangan penguat dokkai/choukai N4",
+   "gratis": false,
+   "catatan": "cadangan — di luar hitungan paket"
+  },
+  {
+   "id": "M47",
+   "fase": "Fase N4",
+   "judul": "Modul cadangan penguat dokkai/choukai N4",
+   "gratis": false,
+   "catatan": "cadangan — di luar hitungan paket"
+  },
+  {
+   "id": "M48",
+   "fase": "Fase N4",
+   "judul": "Modul cadangan penguat dokkai/choukai N4",
+   "gratis": false,
+   "catatan": "cadangan — di luar hitungan paket"
+  }
+ ]
+}

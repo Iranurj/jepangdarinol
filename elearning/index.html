@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-Learning — Jepang dari Nol</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header>
+  <span class="brand">🇯🇵 Jepang dari Nol</span>
+  <nav>
+    <a href="../index.html">Beranda</a>
+    <a href="../elearning/">E-Learning</a>
+    <a href="../dashboard/">Dashboard</a>
+  </nav>
+</header>
+<main>
+  <h1>E-Learning</h1>
+  <p>Daftar modul resmi program (57 modul). Versi interaktif penuh saat ini berjalan di kelas Muse; versi situs ini dibangun bertahap dari data kurikulum yang sama (<code>data/kurikulum.json</code>).</p>
+  <div id="fase-list">Memuat kurikulum…</div>
+</main>
+<footer>Jepang dari Nol · @jepangdarinol di TikTok</footer>
+<script>
+fetch('../data/kurikulum.json').then(r=>r.json()).then(d=>{
+  const wrap=document.getElementById('fase-list'); wrap.innerHTML='';
+  const fases=[...new Set(d.modul.map(m=>m.fase))];
+  for(const f of fases){
+    const h=document.createElement('h2'); h.textContent=f; wrap.appendChild(h);
+    const grid=document.createElement('div'); grid.className='grid';
+    for(const m of d.modul.filter(x=>x.fase===f)){
+      const c=document.createElement('div'); c.className='card';
+      c.innerHTML='<h3>'+m.id+' — '+m.judul+'</h3><p>'+
+        (m.gratis?'<span class="badge free">GRATIS</span>':'<span class="badge lock">PREMIUM</span>')+
+        (m.catatan?' <em>'+m.catatan+'</em>':'')+'</p>';
+      grid.appendChild(c);
+    }
+    wrap.appendChild(grid);
+  }
+}).catch(e=>{document.getElementById('fase-list').textContent='Gagal memuat kurikulum.'});
+</script>
+</body>
+</html>
