@@ -1,0 +1,21 @@
+# Log Perubahan — jepangdarinol
+
+Semua perubahan tercatat di sini dengan waktu (WIB), jenis (DITAMBAH / DIUBAH / DIPERBAIKI / DIHAPUS), dan ringkasannya. Riwayat teknis lengkap per file ada di riwayat commit git; log ini versi yang bisa dibaca manusia. Kembali ke versi sebelumnya: `git revert` atau checkout tag rilis yang diinginkan (lihat bagian Rilis).
+
+## 2026-12-10
+
+### 13.24 WIB — Sistem pencatatan & transparansi (permintaan pemilik)
+- DITAMBAH: `CHANGELOG.md` ini — semua perubahan wajib dicatat dengan waktu dan jenisnya.
+- DITAMBAH: `docs/API.md` — dokumentasi REST API (endpoint yang sudah hidup + yang direncanakan).
+- DITAMBAH: `data/health.json` — status kesehatan komponen situs (landing, dashboard, e-learning, data kurikulum) diperbarui tiap rilis.
+- DIUBAH: `ROADMAP.md` — ditambah kewajiban: health status, dokumentasi API, histori data, rollback, dan log perubahan di semua tahap.
+
+### ±13.19 WIB — Fondasi proyek
+- DITAMBAH: `index.html` landing page (3 jalur belajar, target kosakata, harga final).
+- DITAMBAH: `dashboard/index.html` kerangka dashboard pembelajar.
+- DITAMBAH: `elearning/index.html` daftar modul dari data kurikulum.
+- DITAMBAH: `data/kurikulum.json` — 57 modul (11 gratis, 46 premium, 4 cadangan), target kosakata, harga final N5 149rb / N4 179rb / bundel 249rb.
+- DITAMBAH: `assets/style.css` palet resmi program; `README.md`; `ROADMAP.md`.
+
+## Rilis
+- (belum ada tag rilis — rilis pertama ditandai setelah deploy Cloudflare Pages aktif)
