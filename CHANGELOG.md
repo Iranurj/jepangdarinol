@@ -10,7 +10,13 @@ Semua perubahan tercatat di sini dengan waktu (WIB), jenis (DITAMBAH / DIUBAH / 
 - DITAMBAH: `supabase/migrations/20261210000002_rls.sql` — RLS semua tabel: konten terbit publik, data belajar hanya pemilik, payments/subscriptions tulis-hanya-server, audit_logs hanya-tambah dibaca admin, fungsi current_role()/is_admin()/is_staff() anti-rekursi.
 - DITAMBAH: `scripts/generate_seed.py` + `supabase/seed.sql` — seed deterministik idempotent: 3 peran, 4 paket harga final, 1 kursus, 7 level (N3–N1 belum terbit), 57 modul kurikulum, 5 pencapaian.
 - DITAMBAH: `tests/rls/` — rintisan skema auth lokal + 6 uji akses RLS (anon, isolasi antar-siswa, larangan tulis pembayaran, larangan naik role sendiri, audit log admin-only).
-- STATUS: validasi lokal PostgreSQL sedang disiapkan; penerapan ke proyek Supabase pemilik dilakukan setelah uji lokal lulus. (Entri Phase 1 ada di branch feature/phase-1-foundation dan menyatu saat merge.)
+- STATUS: validasi lokal PostgreSQL sedang disiapkan; penerapan ke proyek Supabase pemilik dilakukan setelah uji lokal lulus.
+
+### ±13.42 WIB — PHASE 1 master prompt: fondasi Next.js + Supabase (branch feature/phase-1-foundation)
+- DIUBAH: stack platform ditetapkan ulang oleh master prompt pemilik — Next.js 15 + React 19 + TypeScript strict + Tailwind + Supabase (PostgreSQL/Auth/Storage); Cloudflare untuk DNS/CDN/deploy Pages. Rencana D1 digantikan Supabase (tercatat di docs/architecture/ARCHITECTURE.md).
+- DITAMBAH: scaffold proyek (src/ modular per domain, supabase/, tests/, docs/), design system (docs/DESIGN-SYSTEM.md), landing page awal (src/app/(public)/page.tsx), klien Supabase browser+server aman (tanpa secret di frontend), .env.example, CONTRIBUTING.md (aturan repo wajib pemilik: branch main/develop/feature/fix, larangan secret, syarat typecheck+lint+test).
+- DIPINDAH: fondasi statis sebelumnya utuh ke prototype/ (tidak dihapus).
+- TERVERIFIKASI: npm install selesai; `npm run typecheck` lulus; `npm run lint` lulus tanpa error (setelah perbaikan tipe cookie Supabase SSR + konfigurasi ESLint flat).
 
 ### ±13.28 WIB — Push pertama berhasil + sistem kontrol (permintaan pemilik)
 - TERKIRIM: dua commit fondasi masuk ke GitHub (branch `main`) — repo hidup, siap disambungkan ke Cloudflare Pages (auto deploy).
