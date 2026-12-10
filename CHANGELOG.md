@@ -4,6 +4,14 @@ Semua perubahan tercatat di sini dengan waktu (WIB), jenis (DITAMBAH / DIUBAH / 
 
 ## 2026-12-10
 
+### ±14.05 WIB — PHASE 3: authentication (branch feature/phase-3-auth)
+- DITAMBAH: migrasi `20261210000003_auth_profile_trigger.sql` — fungsi + trigger `handle_new_user` membuat baris `profiles` otomatis saat user mendaftar (role default STUDENT, nama dari metadata pendaftaran).
+- DITAMBAH: halaman register/login/lupa kata sandi/atur ulang kata sandi di route group `(auth)` dengan React Hook Form + Zod (`src/lib/validation/auth.ts`), server actions di `src/modules/auth/actions.ts` memakai Supabase Auth, route `auth/callback` untuk tautan email.
+- DITAMBAH: `src/middleware.ts` — penyegar sesi Supabase + perlindungan rute per peran (student/instructor/admin) divalidasi server-side dari tabel `profiles`; `src/services/auth-service.ts` (`getCurrentUser`, `requireUser`, `requireRole`) dan `src/repositories/profile-repository.ts`.
+- DITAMBAH: halaman awal per peran (kerangka dashboard, diperluas di Phase 5) + tombol keluar.
+- DIUBAH: script `lint` di package.json dari `next lint` (usang) menjadi `eslint .`; empty state jujur bila env Supabase kosong (tidak ada data palsu).
+- STATUS: menunggu penggabungan ke develop setelah typecheck + lint lulus.
+
 ### ±13.55 WIB — PHASE 2: database (branch feature/phase-2-database)
 - DITAMBAH: `docs/database/ERD.md` — ERD (mermaid) + dokumentasi relasi 31 tabel + aturan RLS + catatan pengerasan mode ujian.
 - DITAMBAH: `supabase/migrations/20261210000001_schema.sql` — 31 tabel (identitas/peran, kurikulum, konten keterampilan, penilaian, belajar/gamifikasi, monetisasi, sistem) lengkap dengan FK, index, constraint, trigger updated_at.
