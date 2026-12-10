@@ -75,17 +75,17 @@ describe("verifyHmacSha256", () => {
   const secret = "secret-uji";
   const body = JSON.stringify({ provider_ref: "JDN-ABC", status: "paid" });
 
-  it("menerima tanda tangan yang benar", () => {
+  it("menerima tanda tangan yang benar", async () => {
     const sig = createHmac("sha256", secret).update(body).digest("hex");
-    expect(verifyHmacSha256(body, sig, secret)).toBe(true);
+    await expect(verifyHmacSha256(body, sig, secret)).resolves.toBe(true);
   });
 
-  it("menolak tanda tangan salah / secret salah / kosong", () => {
+  it("menolak tanda tangan salah / secret salah / kosong", async () => {
     const sig = createHmac("sha256", secret).update(body).digest("hex");
-    expect(verifyHmacSha256(body, sig, "secret-lain")).toBe(false);
-    expect(verifyHmacSha256(body, "deadbeef", secret)).toBe(false);
-    expect(verifyHmacSha256(body, null, secret)).toBe(false);
-    expect(verifyHmacSha256(body, sig, "")).toBe(false);
+    await expect(verifyHmacSha256(body, sig, "secret-lain")).resolves.toBe(false);
+    await expect(verifyHmacSha256(body, "deadbeef", secret)).resolves.toBe(false);
+    await expect(verifyHmacSha256(body, null, secret)).resolves.toBe(false);
+    await expect(verifyHmacSha256(body, sig, "")).resolves.toBe(false);
   });
 });
 

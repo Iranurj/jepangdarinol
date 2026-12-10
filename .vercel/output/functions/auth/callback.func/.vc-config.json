@@ -1,0 +1,18 @@
+{
+  "runtime": "edge",
+  "name": "auth/callback",
+  "deploymentTarget": "v8-worker",
+  "entrypoint": "index.js",
+  "assets": [],
+  "framework": {
+    "slug": "nextjs",
+    "version": "15.4.11"
+  },
+  "environment": {
+    "__NEXT_BUILD_ID": "kY9PWH4lpmIx92MuQ3NuE",
+    "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY": "4sWMAcWiquMYMidEmoawGaD8jdI0OTnGaYb/SVE/oIU=",
+    "__NEXT_PREVIEW_MODE_ID": "910e771997d2af7a1d3eaad56adf9af5",
+    "__NEXT_PREVIEW_MODE_SIGNING_KEY": "15bdea4a4e98e18504abcab4bca1f6f2b70cc154b5b05fd46f3b17ca0c963bcf",
+    "__NEXT_PREVIEW_MODE_ENCRYPTION_KEY": "e74dfdc513c610d259b8c39ae48282f75e23b3e8dbc593f015833b6ea95206c4"
+  }
+}

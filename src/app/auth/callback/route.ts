@@ -4,6 +4,8 @@ import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { getProfileById } from "@/repositories/profile-repository";
 import { roleHome } from "@/types";
 
+export const runtime = "edge";
+
 /**
  * Callback tautan email Supabase (konfirmasi pendaftaran & atur ulang sandi).
  * Menukar `code` menjadi sesi, lalu mengarahkan ke tujuan yang aman.

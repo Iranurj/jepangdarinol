@@ -4,6 +4,11 @@ Semua perubahan tercatat di sini dengan waktu (WIB), jenis (DITAMBAH / DIUBAH / 
 
 ## 2026-12-10
 
+### ±14.47 WIB — RILIS: adapter Cloudflare Pages (branch feature/release-cloudflare)
+- DITAMBAH: `@cloudflare/next-on-pages` 1.13.16 (devDependency) + script `pages:build`; build adapter terverifikasi lokal — worker ter-generate di `.vercel/output/static/_worker.js`, semua route terkonversi, ikon ter-prerender.
+- DITAMBAH: `wrangler.toml` (compatibility_date 2024-11-01, flag `nodejs_compat`, output `.vercel/output/static`).
+- DIUBAH: verifikasi HMAC webhook diganti dari node:crypto ke **WebCrypto** (jalan di Node & edge; test diperbarui async, 45/45 lulus); runtime `edge` dinyatakan di layout akar + 2 route handler; `next.config.ts` output standalone hanya bila `NEXT_OUTPUT=standalone` (Docker menyetel env itu di Dockerfile).
+
 ### ±14.26 WIB — Desain diselaraskan ke identitas Space (branch fix/desain-palete-space)
 - DIUBAH: palet platform diganti dari skema putih-navy generik ke **palet identitas program** yang dipakai Space e-learning & seri TikTok (dinilai pemilik lebih bagus): ink #181A22, krem #FAF7F2 (kini latar dasar halaman), slate #9AA3B2, kuning stabilo #FFD93D, indigo N4 #4F6BED, hijau benar #2FBF71, merah #E5484D. Nama token lama dipertahankan sebagai alias nilai — tidak ada komponen ditulis ulang.
 - DIUBAH: `docs/DESIGN-SYSTEM.md` mengikuti palet baru; `src/app/globals.css` latar body krem.

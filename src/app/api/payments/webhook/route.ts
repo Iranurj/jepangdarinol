@@ -11,6 +11,8 @@ import {
   setPaymentStatus,
 } from "@/repositories/subscription-repository";
 
+export const runtime = "edge";
+
 /**
  * Webhook pembayaran generik (HMAC-SHA256).
  *
@@ -39,7 +41,7 @@ export async function POST(request: NextRequest) {
 
   const rawBody = await request.text();
   const signature = request.headers.get("x-signature");
-  if (!verifyHmacSha256(rawBody, signature, secret)) {
+  if (!(await verifyHmacSha256(rawBody, signature, secret))) {
     return NextResponse.json({ error: "Tanda tangan tidak valid." }, { status: 401 });
   }
 
