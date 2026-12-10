@@ -4,6 +4,12 @@ Semua perubahan tercatat di sini dengan waktu (WIB), jenis (DITAMBAH / DIUBAH / 
 
 ## 2026-12-10
 
+### ±13.42 WIB — PHASE 1 master prompt: fondasi Next.js + Supabase (branch feature/phase-1-foundation)
+- DIUBAH: stack platform ditetapkan ulang oleh master prompt pemilik — Next.js 15 + React 19 + TypeScript strict + Tailwind + Supabase (PostgreSQL/Auth/Storage); Cloudflare untuk DNS/CDN/deploy Pages. Rencana D1 digantikan Supabase (tercatat di docs/architecture/ARCHITECTURE.md).
+- DITAMBAH: scaffold proyek (src/ modular per domain, supabase/, tests/, docs/), design system (docs/DESIGN-SYSTEM.md), landing page awal (src/app/(public)/page.tsx), klien Supabase browser+server aman (tanpa secret di frontend), .env.example, CONTRIBUTING.md (aturan repo wajib pemilik: branch main/develop/feature/fix, larangan secret, syarat typecheck+lint+test).
+- DIPINDAH: fondasi statis sebelumnya utuh ke prototype/ (tidak dihapus).
+- TERVERIFIKASI: npm install selesai; `npm run typecheck` lulus; `npm run lint` lulus tanpa error (setelah perbaikan tipe cookie Supabase SSR + konfigurasi ESLint flat).
+
 ### ±13.28 WIB — Push pertama berhasil + sistem kontrol (permintaan pemilik)
 - TERKIRIM: dua commit fondasi masuk ke GitHub (branch `main`) — repo hidup, siap disambungkan ke Cloudflare Pages (auto deploy).
 - DITAMBAH: `docs/KONTROL.md` — desain sistem kontrol: panel konten (perubahan via database = zero downtime), deploy atomik + rollback, tracking & audit log, modul keuangan (pendapatan, biaya layanan, gross profit), manajemen akun pelanggan, pemetaan standar ISO 27001/9001/20000/25010.
