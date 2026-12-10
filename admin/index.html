@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel Kontrol — Jepang dari Nol</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header>
+  <span class="brand">🛠️ Panel Kontrol</span>
+  <nav>
+    <a href="../index.html">Beranda</a>
+    <a href="../elearning/">E-Learning</a>
+    <a href="../dashboard/">Dashboard</a>
+  </nav>
+</header>
+<main>
+  <h1>Panel Kontrol Pemilik</h1>
+  <p>Kerangka panel kontrol (desain lengkap di <code>docs/KONTROL.md</code>). Panel aktif penuh setelah login admin + database D1 dipasang (Tahap 3). Perubahan konten dari panel ini berlaku tanpa deploy ulang — zero downtime.</p>
+  <div class="grid">
+    <div class="card"><h3>📝 Konten</h3><p>Modul, soal, harga, pengumuman. Setiap perubahan tercatat di audit log: siapa, kapan, nilai sebelum → sesudah.</p></div>
+    <div class="card"><h3>💰 Keuangan</h3><p>Pendapatan paket, biaya layanan (domain, WA API, gerbang pembayaran), dan <strong>gross profit</strong> per bulan &amp; per paket.</p></div>
+    <div class="card"><h3>👥 Akun Pelanggan</h3><p>Paket &amp; entitlement, status pembayaran, progres belajar, setoran menunggu koreksi.</p></div>
+    <div class="card"><h3>🩺 Kesehatan &amp; Rilis</h3><p>Status komponen (dari <code>data/health.json</code>), riwayat deploy, rollback satu klik, log perubahan bertanda waktu.</p></div>
+  </div>
+  <p><em>Standar acuan: ISO/IEC 27001 (keamanan), ISO 9001 (mutu), ISO/IEC 20000 (layanan TI), ISO/IEC 25010 (kualitas perangkat lunak) — selaras desain, bukan sertifikasi.</em></p>
+</main>
+<footer>Jepang dari Nol · @jepangdarinol di TikTok</footer>
+</body>
+</html>

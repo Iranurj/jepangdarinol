@@ -4,6 +4,11 @@ Semua perubahan tercatat di sini dengan waktu (WIB), jenis (DITAMBAH / DIUBAH / 
 
 ## 2026-12-10
 
+### ±13.28 WIB — Push pertama berhasil + sistem kontrol (permintaan pemilik)
+- TERKIRIM: dua commit fondasi masuk ke GitHub (branch `main`) — repo hidup, siap disambungkan ke Cloudflare Pages (auto deploy).
+- DITAMBAH: `docs/KONTROL.md` — desain sistem kontrol: panel konten (perubahan via database = zero downtime), deploy atomik + rollback, tracking & audit log, modul keuangan (pendapatan, biaya layanan, gross profit), manajemen akun pelanggan, pemetaan standar ISO 27001/9001/20000/25010.
+- DITAMBAH: `admin/index.html` — kerangka panel kontrol pemilik.
+
 ### 13.24 WIB — Sistem pencatatan & transparansi (permintaan pemilik)
 - DITAMBAH: `CHANGELOG.md` ini — semua perubahan wajib dicatat dengan waktu dan jenisnya.
 - DITAMBAH: `docs/API.md` — dokumentasi REST API (endpoint yang sudah hidup + yang direncanakan).
