@@ -4,6 +4,14 @@ Semua perubahan tercatat di sini dengan waktu (WIB), jenis (DITAMBAH / DIUBAH / 
 
 ## 2026-12-10
 
+### ±14.06 WIB — PHASE 4: learning core (branch feature/phase-4-learning)
+- DITAMBAH: katalog kursus publik + detail kursus (level → 57 modul, lencana gratis/premium, tombol enrollment) membaca Supabase lewat `src/repositories/course-repository.ts`; empty state jujur bila env kosong.
+- DITAMBAH: halaman modul siswa (pelajaran + status selesai, tabel kosakata aksara/kana/romaji/arti, kartu tata bahasa dengan contoh lengkap, daftar kuis) dan lesson player (video lewat interface `VideoProvider` di `src/modules/lessons/video-provider.ts` — YouTube embed, teks, materi pendukung, tombol tandai selesai).
+- DITAMBAH: progres nyata — `lesson_progress` + XP/streak lewat logika murni `src/modules/progress/xp.ts` dan `src/services/progress-service.ts`; enrollment tersimpan di `enrollments`.
+- DITAMBAH: pemain kuis mode latihan (`src/modules/quizzes/`) — 4 opsi, pembahasan Bahasa Indonesia per pilihan setelah menjawab, skor dihitung ulang di server, tersimpan sebagai `quiz_attempts` + `quiz_answers`.
+- DITAMBAH: flashcards + review SRS algoritma SM-2 murni (`src/modules/flashcards/srs.ts`), jadwal tersimpan di `flashcard_reviews`.
+- STATUS: gerbang premium saat ini memakai is_free/is_preview + level premium; pemeriksaan langganan aktif server-side menyusul di Phase 6.
+
 ### ±14.05 WIB — PHASE 3: authentication (branch feature/phase-3-auth)
 - DITAMBAH: migrasi `20261210000003_auth_profile_trigger.sql` — fungsi + trigger `handle_new_user` membuat baris `profiles` otomatis saat user mendaftar (role default STUDENT, nama dari metadata pendaftaran).
 - DITAMBAH: halaman register/login/lupa kata sandi/atur ulang kata sandi di route group `(auth)` dengan React Hook Form + Zod (`src/lib/validation/auth.ts`), server actions di `src/modules/auth/actions.ts` memakai Supabase Auth, route `auth/callback` untuk tautan email.
