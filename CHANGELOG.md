@@ -4,6 +4,10 @@ Semua perubahan tercatat di sini dengan waktu (WIB), jenis (DITAMBAH / DIUBAH / 
 
 ## 2026-12-10
 
+### ±14.26 WIB — Desain diselaraskan ke identitas Space (branch fix/desain-palete-space)
+- DIUBAH: palet platform diganti dari skema putih-navy generik ke **palet identitas program** yang dipakai Space e-learning & seri TikTok (dinilai pemilik lebih bagus): ink #181A22, krem #FAF7F2 (kini latar dasar halaman), slate #9AA3B2, kuning stabilo #FFD93D, indigo N4 #4F6BED, hijau benar #2FBF71, merah #E5484D. Nama token lama dipertahankan sebagai alias nilai — tidak ada komponen ditulis ulang.
+- DIUBAH: `docs/DESIGN-SYSTEM.md` mengikuti palet baru; `src/app/globals.css` latar body krem.
+
 ### ±14.20 WIB — PHASE 8: persiapan deploy (branch feature/phase-8-deployment) — BUKAN rilis
 - DITAMBAH: `Dockerfile` (multi-stage, output standalone) + `.dockerignore`; CI GitHub Actions (`.github/workflows/ci.yml`: install, typecheck, lint, test, build).
 - DITAMBAH: `docs/deployment/DEPLOYMENT.md` (variabel env, persiapan database & auth, Cloudflare Pages/Docker, domain & SSL, checklist rilis), `BACKUP.md` (jadwal & drill restore), `MIGRATION.md` (jalur keluar Supabase → PostgreSQL mandiri/NestJS).

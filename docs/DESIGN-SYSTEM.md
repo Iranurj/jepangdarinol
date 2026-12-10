@@ -3,11 +3,15 @@
 Modern, premium, minimalis. Mobile-first. Target aksesibilitas **WCAG 2.2 AA**.
 
 ## Warna (token di `tailwind.config.ts`)
-- **Basis:** putih `#FFFFFF` dan **navy** (900 `#0E1D33` teks utama, 800 `#162C4D` permukaan gelap, 50 `#F0F4FA` latar seksi).
-- **Aksen:** biru (accent 600 `#2563EB` untuk tautan & aksi).
-- **Hangat (terbatas):** warm 300 `#FCD34D` hanya untuk sorotan kata kunci & penanda penting — bukan warna dominan.
-- **Semantik:** success `#2FBF71`, danger `#E5484D`.
-- Kontras teks utama di atas putih dan sebaliknya memenuhi AA (≥4.5:1).
+Palet **identitas program** — keputusan pemilik 10 Des 2026: tampilan platform diselaraskan dengan Space e-learning Muse dan seri TikTok @jepangdarinol (yang dinilai pemilik lebih bagus daripada skema putih-navy generik versi master prompt).
+- **Ink** `#181A22` — teks utama & permukaan gelap (token `navy` 800–950).
+- **Krem** `#FAF7F2` — latar dasar halaman (token `navy` 50); kartu putih di atasnya.
+- **Slate** `#9AA3B2` — teks sekunder/pudar.
+- **Kuning stabilo** `#FFD93D` (token `warm`) — hanya untuk sorotan kunci/jebakan & penanda penting, selalu berpasangan teks ink.
+- **Indigo** `#4F6BED` (token `accent`) — tautan, aksi, badge level N4.
+- **Semantik:** hijau benar `#2FBF71`, merah boss/salah `#E5484D`. Badge level: N5 hijau, N4 indigo, N3/boss merah.
+- Nama token lama (navy/accent/warm) dipertahankan sebagai alias nilai agar komponen tidak ditulis ulang.
+- Kontras ink di atas krem dan krem di atas ink memenuhi AA (≥4.5:1).
 
 ## Tipografi
 - Sans sistem (cepat, tanpa unduh font) dengan variabel `--font-sans`.

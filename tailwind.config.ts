@@ -1,7 +1,12 @@
 import type { Config } from "tailwindcss";
 
 // Design system "Nihongo Learning Platform" — lihat docs/DESIGN-SYSTEM.md
-// Basis: putih & navy. Aksen: biru. Sentuhan hangat: amber terbatas untuk sorotan/CTA sekunder.
+// Palet IDENTITAS PROGRAM (keputusan pemilik 10 Des 2026 — diselaraskan dengan
+// tampilan Space e-learning & seri TikTok @jepangdarinol):
+// ink #181A22 · krem #FAF7F2 · slate #9AA3B2 · kuning stabilo #FFD93D ·
+// hijau benar #2FBF71 · indigo N4 #4F6BED · merah boss #E5484D.
+// Nama token lama dipertahankan (navy = keluarga ink, accent = indigo,
+// warm = stabilo) agar tidak ada komponen yang perlu ditulis ulang.
 const config: Config = {
   content: ["./src/**/*.{ts,tsx}"],
   darkMode: "class", // dark mode = pengembangan berikutnya, disiapkan dari awal
@@ -9,18 +14,19 @@ const config: Config = {
     extend: {
       colors: {
         navy: {
-          50: "#F0F4FA", 100: "#DCE6F2", 200: "#B9CCE6", 300: "#8CABD4",
-          400: "#5B85BE", 500: "#3866A6", 600: "#2A5189", 700: "#1F3E6B",
-          800: "#162C4D", 900: "#0E1D33", 950: "#081226",
+          50: "#FAF7F2", 100: "#F1EBDF", 200: "#E2D9C6", 300: "#C9BFA6",
+          400: "#8E8FA3", 500: "#5C5F73", 600: "#3A3D4D", 700: "#2A2C38",
+          800: "#1E2029", 900: "#181A22", 950: "#101218",
         },
         accent: {
-          50: "#EFF6FF", 100: "#DBEAFE", 200: "#BFDBFE", 300: "#93C5FD",
-          400: "#60A5FA", 500: "#3B82F6", 600: "#2563EB", 700: "#1D4ED8",
-          800: "#1E40AF", 900: "#1E3A8A",
+          50: "#EEF1FE", 100: "#E3E9FD", 200: "#C3CFFB", 300: "#9DB1F8",
+          400: "#7791F3", 500: "#4F6BED", 600: "#3D56D9", 700: "#3148B8",
+          800: "#283B94", 900: "#1F2E73",
         },
         warm: {
-          300: "#FCD34D", 400: "#FBBF24", 500: "#F59E0B",
+          300: "#FFD93D", 400: "#F5C81E", 500: "#E0B400",
         },
+        slate: "#9AA3B2",
         success: "#2FBF71",
         danger: "#E5484D",
       },
