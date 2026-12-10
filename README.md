@@ -1,28 +1,53 @@
-# jepangdarinol
+# jepangdarinol — Nihongo Learning Platform
 
-Situs resmi program **Jepang dari Nol** (@jepangdarinol) — belajar bahasa Jepang dari nol sekali sampai siap kerja ke Jepang (jalur SSW / JFT-Basic A2 / JLPT N5–N4).
+Platform e-learning bahasa Jepang **Jepang dari Nol** (@jepangdarinol):
+belajar dari nol sekali sampai siap kerja ke Jepang (SSW / JFT-Basic A2 / JLPT N5–N4).
+Dibangun bertahap Phase 1–8 (fondasi → database → auth → learning core →
+dashboard → monetisasi → testing → persiapan deploy). **Belum dirilis ke
+produksi** — rilis adalah langkah terpisah atas persetujuan pemilik.
+
+## Teknologi
+- Next.js 15 (App Router) + React 19 + TypeScript strict + Tailwind CSS
+- Supabase (PostgreSQL + Auth + Storage) dengan Row Level Security
+- Cloudflare (DNS/CDN/Pages) untuk deployment; Docker untuk portabilitas
+- Vitest untuk uji unit; GitHub Actions untuk CI
+
+## Menjalankan lokal
+```bash
+npm install
+cp .env.example .env.local   # isi kredensial Supabase milikmu sendiri
+npm run dev                  # http://localhost:3000
+```
+
+Pemeriksaan kualitas (wajib hijau sebelum commit):
+```bash
+npm run typecheck
+npm run lint
+npm run test
+npm run build
+```
 
 ## Struktur
-
 | Bagian | Isi |
 |---|---|
-| `index.html` | Landing page: program, 3 jalur belajar, target kosakata, paket |
-| `dashboard/` | Dashboard pembelajar: XP, level, streak, progres fase, setor hasil |
-| `elearning/` | E-learning: daftar & pelajaran modul dari data kurikulum |
-| `data/kurikulum.json` | Sumber data kurikulum: 57 modul (Fase 0, Karir, N5, N4), target kosakata, harga final |
-| `assets/` | CSS bersama (palet resmi program) |
+| `src/app/` | Rute: publik (landing, katalog, pricing), `(auth)`, `student`, `instructor`, `admin`, `api` |
+| `src/modules/` | Domain: auth, courses, lessons, quizzes, flashcards, progress, payments, instructor, admin |
+| `src/services/` | Logika bisnis (auth, progres/XP, langganan, audit) |
+| `src/repositories/` | Akses data Supabase per domain |
+| `supabase/` | Migrasi SQL (skema 31 tabel, RLS, trigger profil), `seed.sql` |
+| `data/kurikulum.json` | Sumber kurikulum resmi: 57 modul (Fase 0, Karir, N5, N4) + harga final |
+| `docs/` | Arsitektur, database/ERD, deployment (deploy, backup, migrasi, testing), kontrol |
+| `tests/` | Uji unit (Vitest) + skenario uji RLS SQL |
+| `prototype/` | Fondasi situs statis awal (dipertahankan sebagai arsip) |
 
-## Harga final
-
-N5 Rp149.000 · N4 Rp179.000 · Bundel Rp249.000 (sekali bayar).
+## Harga final (sekali bayar)
+N5 Rp149.000 · N4 Rp179.000 · Bundel Rp249.000 · Gratis: Fase 0 + Karir K01–K03.
 
 ## Prinsip program
-
 - Standar urutan goresan kana: panduan Kementerian Pendidikan Jepang (acuan data KanjiVG).
 - Pedagogi: Japan Foundation (Irodori/Marugoto, JF Standard).
-- Setiap contoh: aksara Jepang + romaji + terjemahan Indonesia. Pembahasan soal per pilihan jawaban.
-- Tanpa klaim garansi lulus.
+- Setiap contoh: aksara Jepang + romaji + terjemahan Indonesia; pembahasan soal per pilihan.
+- Tanpa klaim garansi lulus. Pembayaran tidak pernah dianggap berhasil sebelum verifikasi server/admin.
 
-## Status
-
-Tahap fondasi: situs statis (siap deploy ke Cloudflare Pages). Kelas interaktif penuh sementara tetap berjalan di Space Muse sampai porting selesai per tahap — lihat `ROADMAP.md`.
+Aturan kontribusi & branch: lihat `CONTRIBUTING.md`. Riwayat perubahan: `CHANGELOG.md`.
+Panduan rilis: `docs/deployment/DEPLOYMENT.md`.
