@@ -154,6 +154,33 @@ export async function createPaymentRecord(
   return data as Payment;
 }
 
+export async function setPaymentProviderRef(
+  supabase: SupabaseClient,
+  paymentId: string,
+  providerRef: string
+): Promise<void> {
+  const { error } = await supabase
+    .from("payments")
+    .update({ provider_ref: providerRef })
+    .eq("id", paymentId);
+  if (error) throw new Error(`Gagal menyimpan referensi pembayaran: ${error.message}`);
+}
+
+export async function getPaymentByProviderRef(
+  supabase: SupabaseClient,
+  providerRef: string
+): Promise<Payment | null> {
+  const { data, error } = await supabase
+    .from("payments")
+    .select(
+      "id, user_id, plan_id, provider, provider_ref, amount_idr, status, paid_at, created_at"
+    )
+    .eq("provider_ref", providerRef)
+    .maybeSingle();
+  if (error) throw new Error(`Gagal membaca pembayaran: ${error.message}`);
+  return (data as Payment | null) ?? null;
+}
+
 export async function markPaymentPaid(
   supabase: SupabaseClient,
   paymentId: string

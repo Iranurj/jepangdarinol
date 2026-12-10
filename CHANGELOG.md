@@ -4,6 +4,13 @@ Semua perubahan tercatat di sini dengan waktu (WIB), jenis (DITAMBAH / DIUBAH / 
 
 ## 2026-12-10
 
+### ±14.06 WIB — PHASE 6: monetization (branch feature/phase-6-monetization)
+- DITAMBAH: halaman `/pricing` membaca `subscription_plans` dari database (fallback daftar harga resmi dari konfigurasi bila backend belum terhubung; tombol beli hanya aktif bila data dari database).
+- DITAMBAH: adapter pembayaran `src/modules/payments/provider.ts` — interface `PaymentProvider` + `ManualPaymentProvider` (membuat pembayaran berstatus pending + kode referensi + instruksi transfer). Aturan keras: status paid hanya dari konfirmasi admin terverifikasi atau webhook bertanda tangan valid.
+- DITAMBAH: gerbang premium server-side `src/services/subscription-service.ts` — paket N5 membuka level N5, N4 membuka N4, BUNDEL membuka keduanya; diterapkan di halaman modul & pelajaran menggantikan cek is_free sederhana.
+- DITAMBAH: route webhook `POST /api/payments/webhook` — verifikasi HMAC-SHA256 (`src/modules/payments/webhook.ts`), idempotent, memproses event paid lewat klien service role. Belum ada provider nyata terhubung; endpoint menjawab 501 sampai `PAYMENT_WEBHOOK_SECRET` diisi (langkah rilis).
+- DITAMBAH: `PAYMENT_WEBHOOK_SECRET` di .env.example; navigasi landing menambah tautan Katalog, Harga, Masuk.
+
 ### ±14.06 WIB — PHASE 5: dashboard & CMS (branch feature/phase-5-dashboards)
 - DITAMBAH: dashboard siswa penuh — kartu XP/level/streak, progres per fase (progress bar aksesibel), pencapaian, kursus diikuti, paket aktif; halaman Langganan Saya (paket aktif, daftar paket, riwayat transaksi).
 - DITAMBAH: dashboard pengajar — ringkasan hitungan, kelola konten (buat kursus/modul/pelajaran sebagai draft + tombol terbit/draft), pembuat kuis dasar (buat kuis + tambah soal 4 pilihan dengan pembahasan per pilihan), tabel progres siswa.

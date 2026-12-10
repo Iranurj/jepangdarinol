@@ -32,9 +32,11 @@ export default function LandingPage() {
             🇯🇵 {site.name}
           </span>
           <nav aria-label="Utama" className="ml-auto flex gap-5 text-sm font-medium text-navy-700">
+            <Link href="/courses" className="hover:text-accent-600">Katalog Kursus</Link>
             <Link href="#kurikulum" className="hover:text-accent-600">Kurikulum</Link>
             <Link href="#jalur" className="hover:text-accent-600">Jalur Belajar</Link>
-            <Link href="#harga" className="hover:text-accent-600">Harga</Link>
+            <Link href="/pricing" className="hover:text-accent-600">Harga</Link>
+            <Link href="/login" className="hover:text-accent-600">Masuk</Link>
           </nav>
         </div>
       </header>

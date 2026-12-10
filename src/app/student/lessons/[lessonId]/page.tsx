@@ -11,6 +11,7 @@ import {
   listResourcesByLesson,
 } from "@/repositories/course-repository";
 import { listCompletedLessonIds } from "@/repositories/progress-repository";
+import { canAccessLevel } from "@/services/subscription-service";
 import { getVideoProvider } from "@/modules/lessons/video-provider";
 import { CompleteLessonButton } from "@/modules/lessons/components/complete-lesson-button";
 import { BackendNotice } from "@/components/layout/backend-notice";
@@ -39,8 +40,13 @@ export default async function LessonPage({
   const mod = await getModuleById(supabase, lesson.module_id);
   const level = mod ? await getLevelById(supabase, mod.level_id) : null;
 
-  // Gerbang akses: modul gratis / level non-premium / pelajaran cuplikan.
-  const fullAccess = Boolean(mod?.is_free || !level?.is_premium);
+  // Gerbang akses server-side: modul gratis / cuplikan selalu terbuka;
+  // sisanya butuh langganan aktif yang mencakup level (Phase 6).
+  const fullAccess = mod?.is_free
+    ? true
+    : level
+      ? await canAccessLevel(supabase, user.id, level)
+      : true;
   if (!fullAccess && !lesson.is_preview) {
     return (
       <main className="mx-auto max-w-4xl px-5 py-10">

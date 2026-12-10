@@ -13,6 +13,7 @@ import {
   listVocabularyByModule,
 } from "@/repositories/course-repository";
 import { listCompletedLessonIds } from "@/repositories/progress-repository";
+import { canAccessLevel } from "@/services/subscription-service";
 import { BackendNotice } from "@/components/layout/backend-notice";
 
 export const metadata: Metadata = { title: "Modul — Jepang dari Nol" };
@@ -46,7 +47,13 @@ export default async function ModulePage({
     listCompletedLessonIds(supabase, user.id),
   ]);
   const completed = new Set(completedIds);
-  const fullAccess = mod.is_free || !level?.is_premium;
+  // Gerbang premium server-side: modul gratis selalu terbuka; modul premium
+  // butuh langganan aktif yang mencakup levelnya (Phase 6).
+  const fullAccess = mod.is_free
+    ? true
+    : level
+      ? await canAccessLevel(supabase, user.id, level)
+      : true;
 
   return (
     <main className="mx-auto max-w-6xl px-5 py-10">
